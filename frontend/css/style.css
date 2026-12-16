@@ -75,3 +75,17 @@ footer {
     padding: 15px;
   }
 }
+
+.nav-link:not(.active) {
+    color: #084298;
+}
+
+.nav-link:not(.active):hover {
+    color: #052c65;
+    background-color: #e2e8f0;
+}
+
+.nav-pills .nav-link.active {
+    color: #ffffff;
+    background-color: #084298;
+}
