@@ -309,6 +309,11 @@ clientesLinhas.addEventListener('click', async evento => {
       await carregarClientes();
       await carregarAparelhos();
 
+   
+    if (store.telaAtual === 'clientes') {
+      document.getElementById('clientes-recarregar').focus();
+    }
+
     } catch (erro) {
       mostrarAviso(erro.message, 'danger');
     }
@@ -388,27 +393,32 @@ aparelhosLinhas.addEventListener('click', async evento => {
 
   // REMOVER APARELHO
   if (botao.dataset.acao === 'remover') {
-    const confirmar = confirm(
-      `Deseja remover o aparelho "${aparelho.modelo}"?`
-    );
+  const confirmar = confirm(
+    `Deseja remover o aparelho "${aparelho.modelo}"?`
+  );
 
-    if (!confirmar) return;
+  if (!confirmar) return;
 
-    try {
-      await aparelhoService.remover(id);
+  try {
+    await aparelhoService.remover(id);
 
-      if (store.aparelhoEditando === id) {
-        limparFormularioAparelho();
-      }
-
-      mostrarAviso('Aparelho removido com sucesso!');
-
-      await carregarAparelhos();
-
-    } catch (erro) {
-      mostrarAviso(erro.message, 'danger');
+    if (store.aparelhoEditando === id) {
+      limparFormularioAparelho();
     }
+
+    mostrarAviso('Aparelho removido com sucesso!');
+
+    await carregarAparelhos();
+
+    // Restaura o foco após atualizar a tabela.
+    if (store.telaAtual === 'aparelhos') {
+      document.getElementById('aparelhos-recarregar').focus();
+    }
+
+  } catch (erro) {
+    mostrarAviso(erro.message, 'danger');
   }
+}
 });
 
 cliCancelar.addEventListener(
